@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Healthcare Monitoring Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h2>AI Healthcare Monitoring</h2>
+
+<canvas id="chart"></canvas>
+
+<script>
+
+fetch("http://127.0.0.1:5000/anomalies")
+.then(res => res.json())
+.then(data => {
+
+    const heartRates = data.map(x => x[5])
+
+    new Chart(document.getElementById("chart"), {
+        type: "line",
+        data: {
+            labels: heartRates.map((_,i)=>i),
+            datasets: [{
+                label: "Heart Rate",
+                data: heartRates
+            }]
+        }
+    })
+
+})
+
+</script>
+
+</body>
+
+</html>
